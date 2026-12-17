@@ -7,15 +7,15 @@ const input = readdirSync('/input').find((name) => name.endsWith('.in'));
 const lines = readFileSync(`/input/${input}`, 'utf8').split('\\n');
 if (lines.at(-1) === '') lines.pop(); // ignore a single trailing empty line
 
-const [header, ...rows] = lines;
+const header = lines[0];
 const seen = new Set([header]); // the header prints once, never repeats
 const kept = header === undefined ? [] : [header];
 let unique = seen.size;
-for (const row of rows) {
-  seen.add(row); // whole-line compare; size grows only for a new row
+for (let i = 1; i < lines.length; i++) { // index, no copy of the rows
+  seen.add(lines[i]); // whole-line compare; size grows only for a new row
   if (seen.size > unique) {
     unique++;
-    kept.push(row);
+    kept.push(lines[i]);
   }
 }
 const output = kept.length ? kept.join('\\n') + '\\n' : '';
